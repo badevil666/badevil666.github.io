@@ -70,13 +70,20 @@ export class Sky {
       scene.add(m);
     }
     this.resize();
-    addEventListener('resize', () => this.resize());
-    addEventListener('pointermove', (e) => {
+    // Phones fire resize whenever the address bar slides; only a real change is worth a rebuild
+    const box = () => `${innerWidth}x${canvas.clientHeight}`;
+    let was = box();
+    addEventListener('resize', () => { if (box() !== was) { was = box(); this.resize(); } });
+    const move = (x: number, y: number) => {
       const p = this.pointer;
-      const nx = (e.clientX / innerWidth) * 2 - 1, ny = 1 - (e.clientY / innerHeight) * 2;
+      const nx = (x / innerWidth) * 2 - 1, ny = 1 - (y / (canvas.clientHeight || innerHeight)) * 2;
       if (p.has) this.sweep(p.x, p.y, nx, ny);
       p.x = nx; p.y = ny; p.has = true;
-    }, { passive: true });
+    };
+    addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') move(e.clientX, e.clientY); }, { passive: true });
+    // Fingers: touchmove keeps reporting while the page scrolls, and each touch starts a fresh stroke
+    addEventListener('touchstart', (e) => { this.pointer.has = false; move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    addEventListener('touchmove', (e) => move(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
   }
 
   resize() {
@@ -96,7 +103,7 @@ export class Sky {
     old?.dispose();
     this.u.uText.value = textTexture(this.portrait ? ['TOM', 'CHERIAN'] : ['TOM', 'CHERIAN'], this.font, boxAspect);
     this.u.uTextSize.value.set(bw, bw / boxAspect);
-    this.u.uTextPos.value.y = this.portrait ? 4.35 : 3.15;
+    this.u.uTextPos.value.y = this.portrait ? 4.02 : 3.15;
     this.u.uTextPos.value.x = this.portrait ? 0 : halfW * .4;
     if (this.portrait) this.u.uFig.value.set(0, .55, 4, 2.85); else this.u.uFig.value.set(-.88 * aspect, .4, 4, 3.75);
   }
@@ -133,7 +140,8 @@ export class Sky {
     const n = {} as Record<(typeof NUMS)[number], number>;
     for (const k of NUMS) n[k] = a[k] + (b[k] - a[k]) * t;
     this.u.uCam.value.y = n.y;
-    this.u.uPitch.value = n.pitch;
+    // Upright phones look a little lower in the opening shot, which lifts Tom clear of the copy
+    this.u.uPitch.value = n.pitch - (this.portrait ? .06 * Math.max(0, Math.min(1, (n.y - 1.95) / .3)) : 0);
     this.u.uNight.value = n.night; this.u.uFog.value = n.fog; this.u.uDim.value = n.dim;
     this.u.uSun.value.set(...a.sunDir).lerp(new THREE.Vector3(...b.sunDir), t).normalize();
     this.u.uTextOn.value = Math.max(0, Math.min(1, (n.y - 2.02) / .18));

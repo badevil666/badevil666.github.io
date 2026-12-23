@@ -1,8 +1,10 @@
 :root {
   --navy: #0a2745; --white: #fff; --card: #fdfefe; --amber: #ffc27d;
   --x: clamp(20px, 6vw, 104px);
+  --fade-a: -110px; --fade-b: -46px;
   color-scheme: light;
 }
+html { overscroll-behavior-x: none; }
 body { font: 500 18px/1.55 'Rethink Sans', sans-serif; color: var(--white); background: #a9d3f2; }
 #sky { position: fixed; inset: 0; width: 100%; height: 100lvh; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
@@ -95,22 +97,75 @@ button[data-case]:hover, .btn:hover { scale: 1.04; }
 
 dialog.case { --bg: #f2f8fc; --fg: #0a2745; --r: 99px; border-radius: 40px 0 0 40px; }
 
-@media (max-width: 860px) {
-  .alt { height: auto; top: 29px; right: auto; left: 50%; translate: -50% 0; } .alt ol { display: none; } .alt output { position: static; font-size: 17px; }
-  main section, .work, .about { padding-right: 20px; padding-top: 90px; padding-bottom: 110px; }
-  .work, .about { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 40px; }
-  .obj { justify-self: start; max-width: 340px; } .cams { max-width: none; } .chunks { max-width: 260px; }
-  .about img { width: 70%; }
-  .stars svg { display: none; } .stars ol { position: static; display: grid; gap: 36px; border-left: 1.5px solid rgb(255 255 255 / .6); margin-left: 7px; }
-  .stars li:nth-child(n) { position: relative; inset: auto; width: auto; padding: 0 0 0 28px; } .stars li::before { top: 6px; left: -8px; }
-  .case { border-radius: 0; }
-}
-@media (prefers-reduced-motion: reduce) { .obj *, .bar, .alt { animation: none !important; transition: none !important; } }
-/* Copy fades as it reaches the fixed header instead of sliding under it */
+/* Copy fades as it reaches the fixed header instead of sliding under it. Small pieces only: a tall block would vanish while still being read. */
 @supports (animation-timeline: view()) {
-  main h2, main .lead, main dl, .links { animation: leave linear both; animation-timeline: view(); animation-range: exit -120px exit -50px; }
+  main h2, main .lead, main dl > div, main ol h3, main ol p, main ol time, .links, .big, .actions, .work button[data-case], .sms > div, .cams svg, .bars, #said {
+    animation: leave linear both; animation-timeline: view(); animation-range: exit var(--fade-a) exit var(--fade-b);
+  }
+  .posts div { animation: bob 7s ease-in-out infinite, leave linear both; animation-timeline: auto, view(); animation-range: normal, exit var(--fade-a) exit var(--fade-b); }
+  .about img { animation: leave linear both; animation-timeline: view(); animation-range: exit 25% exit 70%; }
   @keyframes leave { to { opacity: 0; } }
 }
 
 .alt ol { transition: opacity .5s; } .top .alt ol { opacity: 0; pointer-events: none; }
-@media (min-width: 861px) { #hero { padding-left: 50vw; padding-right: 60px; } }
+.jump, .finger { display: none; }
+@media (pointer: coarse) { .finger { display: inline; } .mouse { display: none; } }
+@media (min-width: 701px) and (min-aspect-ratio: 1001/1000) { #hero { padding-left: 50vw; padding-right: 60px; } }
+
+/* Phones, upright or sideways: section links in the header, altitude in the corner */
+@media (max-width: 700px), (max-aspect-ratio: 1/1), (max-height: 500px) {
+  :root { --fade-a: -58px; --fade-b: -20px; }
+  a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .bar { padding: env(safe-area-inset-top) max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); font-size: clamp(15px, 4.5vw, 18px); }
+  .bar a { padding: 0 2px; line-height: 52px; } .mail { display: none; } .jump { display: flex; gap: clamp(10px, 3.4vw, 22px); }
+  .alt { top: auto; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); translate: none; height: auto; pointer-events: none; }
+  .alt ol { display: none; }
+  .alt output { position: static; display: block; font-size: 15px; line-height: 1; padding: 9px 13px; border-radius: 99px; background: rgb(255 255 255 / .3); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .below .alt output { background: rgb(6 24 38 / .5); }
+  main section, .work, .about { padding: 72px max(20px, env(safe-area-inset-right)) 72px max(20px, env(safe-area-inset-left)); min-height: 112svh; }
+  #why, .awards { min-height: 105svh; }
+  .contact { min-height: 100svh; gap: 22px; }
+  #hero { min-height: 100svh; padding-bottom: calc(54px + env(safe-area-inset-bottom)); }
+  button[data-case], .btn { font-size: 16px; padding: 15px 20px; }
+  .big { font-size: clamp(21px, 6.4vw, 40px); line-height: 48px; }
+  .links { gap: 10px; } .links a { padding: 0 12px 0 0; line-height: 48px; }
+  dialog.case { border-radius: 0; }
+}
+
+/* Upright: words above, scene below */
+@media (max-width: 700px), (max-aspect-ratio: 1/1) {
+  .work, .about { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 30px; }
+  .work > div:first-child { gap: 18px; }
+  h2, .about h2, .contact h2 { font-size: clamp(42px, 13.5vw, 96px); } .skills h2, .awards h2 { font-size: clamp(34px, 10.4vw, 80px); margin-bottom: 28px; }
+  .statement { font-size: clamp(32px, 9.4vw, 72px); } #why { gap: 20px; }
+  .lead { font-size: clamp(17px, 4.6vw, 24px); } .hero-copy .lead { font-size: clamp(19px, 5.4vw, 32px); line-height: 1.28; max-width: 17em; } .hint { font-size: 16px; }
+  .obj { justify-self: start; max-width: 400px; } .cams { max-width: 480px; } .chunks { max-width: min(250px, 38svh); }
+  .posts { gap: 10px; } .posts div { padding: 15px 18px; } .posts b { font-size: 19px; }
+  .bars { height: 110px; } .voice { gap: 16px; } #said { font-size: 21px; }
+  .sms .msg { padding: 13px 16px; } .sms .row { font-size: 21px; padding: 13px 18px; margin-bottom: 10px; }
+  .about { gap: 24px; } .about img { width: min(62%, 40svh); } .about h2 { margin-bottom: 14px; } .about .lead + .lead { margin-top: 12px; }
+  .skills dl { grid-template-columns: 1fr 1fr; gap: 20px 18px; } .skills dt { font-size: 15.5px; } .skills dd { font-size: clamp(16px, 4.5vw, 23px); }
+  .stars svg { display: none; } .stars ol { position: static; display: grid; gap: 22px; border-left: 1.5px solid rgb(255 255 255 / .6); margin-left: 7px; }
+  .stars li:nth-child(n) { position: relative; inset: auto; width: auto; padding: 0 0 0 28px; } .stars li::before { top: 6px; left: -8px; }
+}
+
+/* Sideways: words left, scene right, all of it inside one short screen */
+@media (max-height: 500px) and (min-aspect-ratio: 1001/1000) {
+  .bar a { line-height: 46px; } .bar { font-size: 16px; }
+  main section, .work, .about { padding-top: 50px; padding-bottom: 24px; min-height: 130svh; }
+  .work { grid-template-columns: 1.15fr 1fr; gap: 28px; } .work > div:first-child { gap: 12px; }
+  h2, .about h2, .contact h2 { font-size: 38px; } .skills h2, .awards h2 { font-size: 30px; margin-bottom: 16px; } .statement { font-size: 34px; max-width: 13em; } #why { gap: 14px; }
+  .lead { font-size: 15.5px; line-height: 1.38; } .hero-copy .lead { font-size: 19px; line-height: 1.25; } .hint { font-size: 14.5px; }
+  #hero { min-height: 100svh; padding: 0 20px 22px 47vw; }
+  button[data-case], .btn { padding: 13px 18px; }
+  .obj { font-size: 14.5px; max-width: 320px; } .cams { max-width: 300px; } .chunks { max-width: 210px; }
+  .posts { gap: 8px; } .posts div { padding: 11px 16px; border-radius: 14px; } .posts b { font-size: 17px; } .posts div:nth-child(2) { margin-left: 18px; } .posts div:nth-child(3) { margin-left: 36px; }
+  .bars { height: 84px; } .voice { gap: 12px; } #said { font-size: 17px; }
+  .sms { gap: 7px; } .sms .msg { padding: 9px 14px; } .sms .row { font-size: 17px; padding: 9px 14px; margin-bottom: 4px; } .sms .quiet { font-size: 14.5px; }
+  .about { grid-template-columns: auto 1fr; gap: 30px; } .about img { width: auto; height: min(270px, 72svh); } .about h2 { margin-bottom: 8px; } .about .lead + .lead { margin-top: 8px; }
+  .skills dl { grid-template-columns: repeat(3, 1fr); gap: 14px 22px; } .skills dt { font-size: 14.5px; } .skills dd { font-size: 16px; }
+  .stars svg { display: none; } .stars ol { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 26px; }
+  .stars li:nth-child(n) { position: relative; inset: auto; width: auto; padding: 0 0 0 26px; } .stars li::before { top: 5px; left: 0; } .stars h3 { font-size: 17px; } .stars p { font-size: 14.5px; }
+  .contact { gap: 8px; min-height: 100svh; } .big { font-size: 27px; }
+}
+@media (prefers-reduced-motion: reduce) { .obj *, .bar, .alt { animation: none !important; transition: none !important; } }

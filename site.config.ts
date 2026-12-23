@@ -13,4 +13,4 @@
 export const DESIGNS = ['pinscreen', 'house', 'descent', 'stripes', 'classic'] as const;
 export type Design = (typeof DESIGNS)[number];
 
-export const design: Design = 'pinscreen';
+export const design: Design = 'descent';
