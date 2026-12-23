@@ -8,7 +8,7 @@
  *   classic     the black React site from before (src/)
  *
  * To try one without changing this file:  DESIGN=house npm run dev
- * The live site only changes when you push to main.
+ * To put your choice on the live site:         npm run deploy   (pushing to main does not update it)
  */
 export const DESIGNS = ['pinscreen', 'house', 'descent', 'stripes', 'classic'] as const;
 export type Design = (typeof DESIGNS)[number];
