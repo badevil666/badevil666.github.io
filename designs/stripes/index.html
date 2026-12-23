@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Tom Cherian, full-stack and mobile engineer</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Hanken+Grotesk:wght@500;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="cloth" aria-hidden="true"></canvas>
+  <header class="bar">
+    <a href="#hero">Tom Cherian</a>
+    <nav aria-label="Sections"><a href="#tally">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main>
+    <section id="hero"><div class="in">
+      <h1 class="sr">Tom Cherian</h1>
+      <img id="tom" src="../shared/tom.png" width="828" height="845" alt="Tom Cherian, smiling, in a striped shirt and a patterned scarf" />
+      <p class="lead">Full-stack and mobile engineer. I follow a thread until it works.</p>
+    </div></section>
+    <section id="about" class="light"><div class="in">
+      <h2>Same shirt, many hats</h2>
+      <p class="lead">I’m 23, based in India, and I build web and mobile apps from database to store listing. In my free time I look for security holes, and have reported two valid ones in real products.</p>
+    </div></section>
+    <section id="tally"><div class="in">
+      <h2>Tally</h2>
+      <p class="lead">A budget that keeps itself. Tally reads your bank’s texts on the phone and logs every payment. I designed, built and shipped it alone.</p>
+      <p class="actions"><a class="btn" data-link="play">Get Tally on Google Play</a><button type="button" class="btn line" data-case="tally">How it works</button></p>
+    </div></section>
+    <section id="decloud" class="light"><div class="in">
+      <h2>DeCloud</h2>
+      <p class="lead">Cloud storage with no company in the middle. Files are encrypted, split and spread across people’s spare disks. Best final-year project, 2026.</p>
+      <p class="actions"><button type="button" class="btn" data-case="decloud">How it works</button></p>
+    </div></section>
+    <section id="localcctv" class="light"><div class="in">
+      <h2>Local CCTV</h2>
+      <p class="lead">Old phones become security cameras that find each other on your Wi-Fi and stream live, with no account and no server.</p>
+      <p class="actions"><button type="button" class="btn" data-case="localcctv">How it works</button></p>
+    </div></section>
+    <section id="scribe"><div class="in">
+      <h2>Scribe</h2>
+      <p class="lead">Talk, and it writes. The speech model runs on the phone itself, so recordings never leave it.</p>
+      <p class="actions"><button type="button" class="btn" data-case="scribe">How it works</button></p>
+    </div></section>
+    <section id="socials"><div class="in">
+      <h2>Socials</h2>
+      <p class="lead">Give it an idea or a photo. It drafts the caption, then publishes on schedule across your channels.</p>
+      <p class="actions"><a class="btn" href="https://socials.yoco.co.in" target="_blank" rel="noopener noreferrer">Open Socials</a><button type="button" class="btn line" data-case="socials">How it works</button></p>
+    </div></section>
+    <section id="skills"><div class="in"><h2 class="mid">What I’m cut from</h2><dl data-skills></dl></div></section>
+    <section id="awards" class="light"><div class="in"><h2 class="mid">Earned a few stripes</h2><ol data-awards></ol></div></section>
+    <section id="contact"><div class="in"><div class="tag">
+      <h2>Let’s make something</h2>
+      <a class="mail" data-link="email" data-fill>Email me</a>
+      <p class="links"><a data-link="github">GitHub</a><a data-link="linkedin">LinkedIn</a><a data-link="upwork">Upwork</a></p>
+    </div></div></section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Pick a portfolio</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="stylesheet" href="./shared/base.css" />
+  <style>
+    body { font: 500 17px/1.45 system-ui, sans-serif; background: #fff; color: #111; min-height: 100svh; display: grid; grid-template-columns: 1fr 1fr; }
+    h1 { position: absolute; clip-path: inset(50%); }
+    a { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 32px; color: inherit; text-decoration: none; min-height: 440px; }
+    a:nth-of-type(1) { background: #a9d5f7; } a:nth-of-type(2) { background: #f7b718; } a:nth-of-type(3) { background: #e9dccb; } a:nth-of-type(4) { background: #e2597a; }
+    h2 { font-size: clamp(34px, 4vw, 64px); line-height: 1; letter-spacing: -.03em; margin-bottom: 14px; }
+    p { max-width: 24em; }
+    img { width: 100%; height: auto; transition: scale .4s cubic-bezier(.16, 1, .3, 1); }
+    a:hover img { scale: 1.03; } a:focus-visible { outline: 4px solid #111; outline-offset: -8px; }
+    @media (max-width: 800px) { body { grid-template-columns: 1fr; } a { min-height: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Four portfolio designs for Tom Cherian</h1>
+  <a href="./descent/"><div><h2>Descent</h2><p>You, leaning on the clouds. Scroll down from 11,000 m to a backwater at night, passing each project where its data lives.</p></div><img src="./shared/thumbs/descent.jpg" width="1440" height="900" alt="" /></a>
+  <a href="./pinscreen/"><div><h2>Pinscreen</h2><p>A magazine cover where you are made of full-colour metal pins that move under the cursor.</p></div><img src="./shared/thumbs/pinscreen.jpg" width="1440" height="900" alt="" /></a>
+  <a href="./stripes/"><div><h2>Stripes</h2><p>The stripes run off your shirt, fill the page, and bend into op-art for each project.</p></div><img src="./shared/thumbs/stripes.jpg" width="1440" height="900" alt="" /></a>
+  <a href="./house/"><div><h2>House</h2><p>You, at a table in a sunlit 3D courtyard. Scroll to walk past you and through a room for every project, out to the sea.</p></div><img src="./shared/thumbs/house.jpg" width="1440" height="900" alt="" /></a>
+</body>
+</html>

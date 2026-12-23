@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Tom Cherian, full-stack and mobile engineer</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Work+Sans:wght@450;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="bar">
+    <a href="#hero">Tom Cherian</a>
+    <nav aria-label="Sections"><a href="#tally">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main>
+    <section id="hero">
+      <h1 class="sr">Tom Cherian</h1>
+      <div class="under" aria-hidden="true"></div>
+      <canvas id="glass" aria-hidden="true"></canvas>
+      <div class="hero-foot">
+        <p class="lead"><span>I build web and mobile apps, then I try to break them. Go on, hit my name.</span></p>
+        <button type="button" class="btn" id="mend" hidden>Put it back together</button>
+      </div>
+    </section>
+
+    <section id="tally" class="m white">
+      <div class="say">
+        <h2>Tally</h2>
+        <p class="lead">An Android budget that keeps itself by reading your bank's texts. Edit this one and try to fool it.</p>
+        <p class="actions"><a class="btn" data-link="play">Get Tally on Google Play</a><button type="button" class="btn line" data-case="tally">Read the case study</button></p>
+      </div>
+      <div class="rig sms">
+        <div class="picks" role="group" aria-label="Sample messages" id="sms-picks"></div>
+        <label class="sr" for="sms">Bank text message</label>
+        <textarea id="sms" rows="4" spellcheck="false" autocomplete="off"></textarea>
+        <output id="sms-out" for="sms"></output>
+        <p class="fine">This parser runs in the page. Nothing you type is sent anywhere.</p>
+      </div>
+    </section>
+
+    <section id="decloud" class="m green">
+      <div class="say">
+        <h2>DeCloud</h2>
+        <p class="lead">Peer-to-peer storage where nobody has to be trusted. Change one letter of the file and watch the lie travel up to the root.</p>
+        <p class="actions"><button type="button" class="btn" data-case="decloud">Read the case study</button></p>
+      </div>
+      <div class="rig merkle">
+        <svg id="tree" viewBox="0 0 800 330" role="img" aria-label="Merkle tree of the file"></svg>
+        <label for="file">The file, split into eight pieces</label>
+        <textarea id="file" rows="3" spellcheck="false" autocomplete="off"></textarea>
+        <div class="row"><p id="tree-out" role="status"></p><button type="button" class="btn" id="tree-fix" hidden>Restore the file</button></div>
+      </div>
+    </section>
+
+    <section id="localcctv" class="m pink">
+      <div class="say">
+        <h2>Local<br />CCTV</h2>
+        <p class="lead">Spare phones become security cameras on your own Wi-Fi. Drag one out of range, then bring it back.</p>
+        <p class="actions"><button type="button" class="btn" data-case="localcctv">Read the case study</button></p>
+      </div>
+      <div class="rig cctv">
+        <div id="room"><svg aria-hidden="true"><circle class="wifi" /><circle class="wifi two" /><g id="wires"></g></svg><div class="host">Laptop</div></div>
+        <div id="feeds"></div>
+      </div>
+    </section>
+
+    <section id="scribe" class="m white">
+      <div class="say">
+        <h2>Scribe</h2>
+        <p class="lead">Turns speech into text on the phone itself. First it has to thin the sound out. Draw a wave, then take too much away.</p>
+        <p class="actions"><button type="button" class="btn" data-case="scribe">Read the case study</button></p>
+      </div>
+      <div class="rig scribe">
+        <canvas id="wave" aria-label="Draw a sound wave here" role="img"></canvas>
+        <label for="rate">Samples kept: <b id="rate-n">64</b></label>
+        <input id="rate" type="range" min="4" max="96" value="64" />
+        <div class="row"><p id="wave-out" role="status"></p><button type="button" class="btn" id="play">Play both</button></div>
+      </div>
+    </section>
+
+    <section id="socials" class="m green">
+      <div class="say">
+        <h2>Socials</h2>
+        <p class="lead">Writes captions and posts them on schedule. Social networks block you for posting too fast, so mash the button and see who wins.</p>
+        <p class="actions"><a class="btn" href="https://socials.yoco.co.in" target="_blank" rel="noopener noreferrer">Open Socials</a><button type="button" class="btn line" data-case="socials">Read the case study</button></p>
+      </div>
+      <div class="rig bucket">
+        <button type="button" id="post">Post</button>
+        <div class="lanes">
+          <div><h3>Allowance</h3><div id="tokens" class="dots"></div></div>
+          <div><h3>Waiting</h3><div id="queue" class="dots"></div></div>
+          <div><h3>Published <b id="sent">0</b></h3><h3 class="bad">Rejected <b id="rejected">0</b></h3></div>
+        </div>
+        <label class="switch"><input type="checkbox" id="limiter" checked role="switch" /><span>My rate limiter</span></label>
+        <p id="bucket-out" role="status"></p>
+      </div>
+    </section>
+
+    <section id="security" class="m pink">
+      <div class="say">
+        <h2>Break-ins</h2>
+        <p class="lead">In my free time I test apps for holes, and have reported two valid ones in real products. Here is a common one. You are customer 1042. Ask for someone else.</p>
+      </div>
+      <form class="rig idor" id="idor">
+        <label for="who">Show me the order for customer</label>
+        <div class="row"><input id="who" inputmode="numeric" maxlength="4" value="1042" autocomplete="off" /><button class="btn">Ask the server</button></div>
+        <output id="idor-out" for="who"></output>
+        <label class="switch"><input type="checkbox" id="guard" role="switch" /><span>Server checks who is asking</span></label>
+        <p class="fine">A pretend server with made-up customers.</p>
+      </form>
+    </section>
+
+    <section id="about" class="about white">
+      <img src="../../src/assets/hero.jpg" width="828" height="845" alt="Tom Cherian at an outdoor wooden table, smiling and looking to the side" loading="lazy" />
+      <div>
+        <h2>I’m Tom</h2>
+        <p class="lead">I’m 23 and based in India. I like owning the whole thing: Tally I designed, coded, shipped and marketed alone.</p>
+        <dl data-skills></dl>
+      </div>
+    </section>
+
+    <section id="awards" class="awards white">
+      <h2>Some things held up</h2>
+      <ol data-awards></ol>
+    </section>
+
+    <section id="contact">
+      <h2>Got something that needs building? Or breaking?</h2>
+      <a class="mail" data-link="email">ctom71718@gmail.com</a>
+      <p class="links"><a data-link="github">GitHub</a><a data-link="linkedin">LinkedIn</a><a data-link="upwork">Upwork</a></p>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

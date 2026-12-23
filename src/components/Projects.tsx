@@ -40,12 +40,13 @@ const ImagePanel = ({ project, flip }: { project: Project; flip: boolean }) => {
   );
 };
 
-const DetailPanel = ({ project, onSelect, flip }: { project: Project; onSelect: () => void; flip: boolean }) => (
+const DetailPanel = ({ project, index, onSelect, flip }: { project: Project; index: number; onSelect: () => void; flip: boolean }) => (
   <motion.div
     {...panelAnim(flip ? -60 : 60, 0.1)}
     className="flex flex-col justify-center gap-7 md:w-[48%]"
   >
     <motion.div {...itemAnim(0.18)}>
+      <p className="text-sm text-muted mb-3">{String(index + 1).padStart(2, '0')}</p>
       <h3 className="text-3xl md:text-4xl font-semibold tracking-[-0.02em] text-ink mb-3">{project.title}</h3>
       <p className="text-muted leading-relaxed text-[15px]">{project.description}</p>
     </motion.div>
@@ -106,11 +107,11 @@ const DetailPanel = ({ project, onSelect, flip }: { project: Project; onSelect: 
   </motion.div>
 );
 
-const ProjectRow = ({ project, onSelect }: { project: Project; onSelect: () => void }) => (
+const ProjectRow = ({ project, index, onSelect }: { project: Project; index: number; onSelect: () => void }) => (
   <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-center w-full">
     {project.flip
-      ? <><DetailPanel project={project} onSelect={onSelect} flip={true} /><ImagePanel project={project} flip={true} /></>
-      : <><ImagePanel project={project} flip={false} /><DetailPanel project={project} onSelect={onSelect} flip={false} /></>
+      ? <><DetailPanel project={project} index={index} onSelect={onSelect} flip={true} /><ImagePanel project={project} flip={true} /></>
+      : <><ImagePanel project={project} flip={false} /><DetailPanel project={project} index={index} onSelect={onSelect} flip={false} /></>
     }
   </div>
 );
@@ -164,7 +165,7 @@ const Projects = ({ onSelect }: { onSelect: (project: Project) => void }) => (
           className="min-h-screen w-full flex items-center justify-center snap-center px-6 md:px-12 py-16"
         >
           <div className="max-w-6xl w-full mx-auto">
-            <ProjectRow project={project} onSelect={() => onSelect(project)} />
+            <ProjectRow project={project} index={i} onSelect={() => onSelect(project)} />
           </div>
         </div>
       ))}

@@ -17,6 +17,10 @@
   html, body {
     @apply bg-obsidian text-ink font-space;
     margin: 0;
+    /* Tells the browser this page is dark, so native UI it draws itself —
+       the scrollbar track chief among them — renders dark instead of
+       defaulting to a light-mode white track. */
+    color-scheme: dark;
     /* Hard safety net: no component can push the page sideways. Marquees,
        absolutely-positioned badges with negative offsets, etc. get clipped
        at the viewport edge instead of creating horizontal scroll. */
@@ -104,19 +108,13 @@ body {
   overflow-y: scroll;
 }
 
+/* Full-viewport-minimum sections give the page its cinematic, one-beat-at-a-
+   time pacing — each section gets room to breathe before the next reveals. */
 section {
   min-height: 100vh;
-  /* bottom padding on mobile so fixed bottom navbar never overlaps content */
   padding-bottom: env(safe-area-inset-bottom);
 }
 
 section#projects {
   min-height: auto;
-}
-
-/* Mobile bottom navbar clearance */
-@media (max-width: 767px) {
-  section, footer {
-    padding-bottom: 5rem;
-  }
 }

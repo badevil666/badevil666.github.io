@@ -1,70 +1,39 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Home, Cpu, FolderOpen, Trophy, ShieldCheck, Mail, GitBranch } from 'lucide-react';
-import projects from '../data/projects';
-import { scrollToId } from '../utils/smoothScroll';
+import { Menu, X, ArrowRight } from 'lucide-react';
+import tcIcon from '../assets/tc-icon.png';
+import { scrollToId, pauseSmoothScroll, resumeSmoothScroll } from '../utils/smoothScroll';
 
-const NAV_ITEMS = [
-  { id: 'hero',         label: 'Home',         icon: Home        },
-  { id: 'skills',       label: 'Skills',       icon: Cpu         },
-  { id: 'projects',     label: 'Projects',     icon: FolderOpen  },
-  { id: 'achievements', label: 'Achievements', icon: Trophy      },
-  { id: 'security',     label: 'Security',     icon: ShieldCheck },
-  { id: 'contact',      label: 'Contact',      icon: Mail        },
+const NAV_LINKS = [
+  { label: 'Work', target: 'projects' },
 ];
 
+const MOBILE_LINKS = [...NAV_LINKS, { label: 'Contact', target: 'contact' }];
+
+const SECTION_IDS = ['projects', 'contact'];
+
 const Navbar = () => {
-  const [active, setActive]               = useState('hero');
-  // null until a project card actually scrolls into view — prevents the
-  // first dot from glowing while the user is still on the Projects intro.
-  const [activeProject, setActiveProject] = useState<number | null>(null);
-  const [hovered, setHovered]             = useState<string | null>(null);
-  const [isMobile, setIsMobile]           = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
+  // Track scroll position: opaque nav chrome past the fold, and which
+  // section the middle of the viewport currently sits in.
   useEffect(() => {
-    // Match the CSS lg: breakpoint (1024px). Below that we render the
-    // bottom-bar layout so the nav never overlaps content on tablets
-    // or large phones in landscape.
-    const check = () => setIsMobile(window.innerWidth < 1024);
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, []);
-
-  useEffect(() => {
-    // Coalesce multiple scroll events into a single rAF — at most one
-    // recompute per frame even if Lenis fires events faster than 60 Hz.
-    // This was the biggest scroll-jank source (12+ getBoundingClientRect
-    // calls firing on every wheel tick).
     let rafId = 0;
     let ticking = false;
 
     const compute = () => {
       ticking = false;
+      setScrolled(window.scrollY > 24);
+
       const mid = window.scrollY + window.innerHeight / 2;
-      let current = NAV_ITEMS[0].id;
-      for (const { id } of NAV_ITEMS) {
+      let current: string | null = null;
+      for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top + window.scrollY <= mid) {
-          current = id;
-        }
+        if (el && el.getBoundingClientRect().top + window.scrollY <= mid) current = id;
       }
       setActive(current);
-
-      if (current === 'projects') {
-        // Stay null until a project card top has crossed the mid line so
-        // the first dot doesn't glow on the Projects intro section.
-        let cur: number | null = null;
-        for (let i = 0; i < projects.length; i++) {
-          const el = document.getElementById(`project-${i}`);
-          if (el && el.getBoundingClientRect().top + window.scrollY <= mid) {
-            cur = i;
-          }
-        }
-        setActiveProject(cur);
-      } else {
-        setActiveProject(null);
-      }
     };
 
     const onScroll = () => {
@@ -74,7 +43,7 @@ const Navbar = () => {
       }
     };
 
-    compute(); // initial state
+    compute();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
@@ -82,151 +51,121 @@ const Navbar = () => {
     };
   }, []);
 
-  const scrollTo        = (id: string) => scrollToId(id);
-  const scrollToProject = (i: number)  => scrollToId(`project-${i}`);
+  // Lock the page behind the full-screen mobile menu.
+  useEffect(() => {
+    if (menuOpen) {
+      document.body.style.overflow = 'hidden';
+      pauseSmoothScroll();
+    } else {
+      document.body.style.overflow = '';
+      resumeSmoothScroll();
+    }
+    return () => {
+      document.body.style.overflow = '';
+      resumeSmoothScroll();
+    };
+  }, [menuOpen]);
+
+  const go = (id: string) => {
+    setMenuOpen(false);
+    scrollToId(id);
+  };
 
   return (
-    <motion.aside
-      initial={{ opacity: 0, ...(isMobile ? { y: 24 } : { x: -24 }) }}
-      animate={{ opacity: 1, x: 0, y: 0 }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className={[
-        'fixed z-50 glass border border-white/10 rounded-2xl',
-        // Mobile: horizontal bottom bar
-        'bottom-4 left-1/2 -translate-x-1/2 flex flex-row items-center gap-0.5 px-2 py-2',
-        // Desktop: vertical left bar
-        'lg:bottom-auto lg:left-5 lg:top-1/2 lg:-translate-x-0 lg:-translate-y-1/2 lg:flex-col lg:px-2 lg:py-3',
-      ].join(' ')}
-    >
-      {NAV_ITEMS.map(({ id, label, icon: Icon }) => (
-        <div key={id} className="flex flex-col items-center">
-          {/* Nav button */}
-          <div className="relative flex items-center justify-center">
-            <button
-              onClick={() => scrollTo(id)}
-              onMouseEnter={() => !isMobile && setHovered(id)}
-              onMouseLeave={() => setHovered(null)}
-              className="relative w-10 h-10 lg:w-11 lg:h-11 flex items-center justify-center rounded-xl"
-            >
-              <motion.span
-                animate={{ opacity: active === id ? 1 : 0, scale: active === id ? 1 : 0.85 }}
-                transition={{ duration: 0.22, ease: 'easeOut' }}
-                className="absolute inset-0 rounded-xl bg-white/10"
-              />
-              <motion.div
-                animate={{ color: active === id ? '#f5f5f7' : '#6e6e73' }}
-                transition={{ duration: 0.22 }}
-                className="relative z-10"
-              >
-                <Icon className="w-4 h-4 lg:w-5 lg:h-5" />
-              </motion.div>
-            </button>
+    <>
+      <motion.header
+        initial={{ opacity: 0, y: -16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className={[
+          'fixed top-0 inset-x-0 z-50 transition-colors duration-300',
+          scrolled ? 'glass border-b border-white/10' : 'bg-transparent',
+        ].join(' ')}
+      >
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 md:h-[72px] flex items-center justify-between">
+          <button
+            onClick={() => go('hero')}
+            aria-label="Tom Cherian — home"
+            className="flex items-center -ml-1 p-1"
+          >
+            <img src={tcIcon} alt="" className="h-6 md:h-7 w-auto" />
+          </button>
 
-            {/* Tooltip — desktop only */}
-            <AnimatePresence>
-              {!isMobile && hovered === id && (
-                <motion.div
-                  initial={{ opacity: 0, x: -6, scale: 0.92 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: -6, scale: 0.92 }}
-                  transition={{ duration: 0.15 }}
-                  className="absolute left-[calc(100%+10px)] px-3 py-1.5 rounded-lg bg-surface border border-white/10 text-xs font-medium text-ink whitespace-nowrap pointer-events-none shadow-xl"
+          {/* Desktop */}
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
+            {NAV_LINKS.map(({ label, target }) => (
+              <button
+                key={target}
+                onClick={() => go(target)}
+                className={[
+                  'text-sm font-medium transition-colors',
+                  active === target ? 'text-ink' : 'text-muted hover:text-ink',
+                ].join(' ')}
+              >
+                {label}
+              </button>
+            ))}
+            <button
+              onClick={() => go('contact')}
+              className="flex items-center gap-1.5 pl-4 pr-3.5 py-2 rounded-full text-sm font-semibold bg-white text-obsidian hover:bg-[#e8e8ed] transition-colors"
+            >
+              Let's talk
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </nav>
+
+          {/* Mobile trigger */}
+          <button
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            className="md:hidden w-10 h-10 -mr-2 flex items-center justify-center text-ink"
+          >
+            <Menu className="w-6 h-6" />
+          </button>
+        </div>
+      </motion.header>
+
+      {/* Full-screen mobile menu */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            key="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-[250] bg-black flex flex-col md:hidden"
+          >
+            <div className="flex items-center justify-between px-5 h-16 flex-shrink-0">
+              <img src={tcIcon} alt="" className="h-6 w-auto" />
+              <button
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close menu"
+                className="w-10 h-10 -mr-2 flex items-center justify-center text-ink"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            <nav aria-label="Mobile" className="flex-1 flex flex-col justify-center gap-1 px-8">
+              {MOBILE_LINKS.map(({ label, target }, i) => (
+                <motion.button
+                  key={target}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.12 + i * 0.06, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={() => go(target)}
+                  className="text-left text-5xl sm:text-6xl font-semibold tracking-[-0.02em] text-ink py-3"
                 >
                   {label}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Project timeline — desktop only */}
-          <AnimatePresence>
-            {!isMobile && id === 'projects' && active === 'projects' && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="hidden lg:flex flex-col items-center overflow-hidden"
-              >
-                <div className="w-px h-2 bg-white/15" />
-                {projects.map((project, i) => (
-                  <motion.div
-                    key={project.title}
-                    initial={{ opacity: 0, scale: 0.5 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.5 }}
-                    transition={{ delay: i * 0.07, duration: 0.25 }}
-                    className="flex flex-col items-center"
-                  >
-                    <div className="relative flex items-center justify-center">
-                      <button
-                        onClick={() => scrollToProject(i)}
-                        onMouseEnter={() => setHovered(`project-${i}`)}
-                        onMouseLeave={() => setHovered(null)}
-                        className="w-8 h-8 flex items-center justify-center"
-                      >
-                        <motion.div
-                          animate={{
-                            width:  activeProject === i ? 9 : 6,
-                            height: activeProject === i ? 9 : 6,
-                            backgroundColor: activeProject === i ? '#2997ff' : 'rgba(255,255,255,0.2)',
-                          }}
-                          transition={{ type: 'spring', stiffness: 400, damping: 28 }}
-                          className="rounded-full"
-                        />
-                      </button>
-                      <AnimatePresence>
-                        {hovered === `project-${i}` && (
-                          <motion.div
-                            initial={{ opacity: 0, x: -6, scale: 0.92 }}
-                            animate={{ opacity: 1, x: 0, scale: 1 }}
-                            exit={{ opacity: 0, x: -6, scale: 0.92 }}
-                            transition={{ duration: 0.15 }}
-                            className="absolute left-[calc(100%+10px)] px-3 py-1.5 rounded-lg bg-surface border border-white/10 text-xs font-medium text-ink whitespace-nowrap pointer-events-none shadow-xl"
-                          >
-                            {project.title}
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                    {i < projects.length - 1 && <div className="w-px h-4 bg-white/15" />}
-                  </motion.div>
-                ))}
-                <div className="h-1" />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      ))}
-
-      {/* Divider + GitHub — desktop only */}
-      <div className="hidden lg:block my-1 w-6 border-t border-white/10" />
-      <div className="hidden lg:flex relative items-center justify-center">
-        <a
-          href="https://github.com/badevil666"
-          target="_blank"
-          rel="noopener noreferrer"
-          onMouseEnter={() => setHovered('github')}
-          onMouseLeave={() => setHovered(null)}
-          className="w-11 h-11 flex items-center justify-center rounded-xl text-slate-500 hover:text-white hover:bg-white/10 transition-colors duration-200"
-        >
-          <GitBranch className="w-5 h-5" />
-        </a>
-        <AnimatePresence>
-          {hovered === 'github' && (
-            <motion.div
-              initial={{ opacity: 0, x: -6, scale: 0.92 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: -6, scale: 0.92 }}
-              transition={{ duration: 0.15 }}
-              className="absolute left-[calc(100%+10px)] px-3 py-1.5 rounded-lg bg-surface border border-white/10 text-xs font-medium text-ink whitespace-nowrap pointer-events-none shadow-xl"
-            >
-              GitHub
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </motion.aside>
+                </motion.button>
+              ))}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 

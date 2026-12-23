@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff3e2" media="(max-width: 1000px)" />
+  <meta name="robots" content="noindex" />
+  <title>Tom Cherian, full-stack and mobile engineer</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@500;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="house" role="img" aria-label="Tom Cherian sitting at a wooden table in a sunlit pink courtyard"></canvas>
+  <header class="bar">
+    <a href="#hero">Tom Cherian</a>
+    <nav aria-label="Rooms"><a href="#tally">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main>
+    <section id="hero"><div class="in"><div class="slab">
+      <h1 class="sr">Tom Cherian</h1>
+      <p class="lead">Full-stack and mobile engineer. Come in, I’ll show you around.</p>
+    </div></div></section>
+    <section id="tally" class="dark"><div class="in"><div class="slab">
+      <h2>Tally</h2>
+      <p class="lead">A budget that keeps itself. It reads your bank’s texts on the phone and logs every payment. Live on Google Play, and I built all of it.</p>
+      <p class="actions"><a class="btn" data-link="play">Get Tally</a><button type="button" class="btn line" data-case="tally">How it works</button></p>
+    </div></div></section>
+    <section id="decloud"><div class="in"><div class="slab">
+      <h2>DeCloud</h2>
+      <p class="lead">Cloud storage with no company in the middle. Files are encrypted, split and passed between people’s spare disks. Best final-year project, 2026.</p>
+      <p class="actions"><button type="button" class="btn" data-case="decloud">How it works</button></p>
+    </div></div></section>
+    <section id="localcctv"><div class="in"><div class="slab">
+      <h2>Local CCTV</h2>
+      <p class="lead">Old phones become security cameras on your own Wi-Fi, with no account and no server. These ones have noticed you.</p>
+      <p class="actions"><button type="button" class="btn" data-case="localcctv">How it works</button></p>
+    </div></div></section>
+    <section id="scribe" class="dark"><div class="in"><div class="slab">
+      <h2>Scribe</h2>
+      <p class="lead">Talk, and it writes. The speech model runs on the phone itself, so what’s said in this room stays here.</p>
+      <p class="actions"><button type="button" class="btn" data-case="scribe">How it works</button></p>
+    </div></div></section>
+    <section id="socials"><div class="in"><div class="slab">
+      <h2>Socials</h2>
+      <p class="lead">Give it an idea or a photo. It drafts the caption, then sends your posts out on schedule.</p>
+      <p class="actions"><a class="btn" href="https://socials.yoco.co.in" target="_blank" rel="noopener noreferrer">Open Socials</a><button type="button" class="btn line" data-case="socials">How it works</button></p>
+    </div></div></section>
+    <section id="about"><div class="in"><div class="slab">
+      <h2>Take a seat outside</h2>
+      <p class="lead">I’m 23 and based in India. I build web and mobile apps from database to store listing. In my free time I look for security holes, and have reported two valid ones in real products.</p>
+    </div></div></section>
+    <section id="skills"><div class="in"><div class="slab"><h2 class="mid">What the house is built with</h2><dl data-skills></dl></div></div></section>
+    <section id="awards"><div class="in"><div class="slab"><h2 class="mid">On display</h2><ol data-awards></ol></div></div></section>
+    <section id="contact"><div class="in"><div class="slab">
+      <h2>Stay for chai?</h2>
+      <a class="mail" data-link="email" data-fill>Email me</a>
+      <p class="links"><a data-link="github">GitHub</a><a data-link="linkedin">LinkedIn</a><a data-link="upwork">Upwork</a></p>
+    </div></div></section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

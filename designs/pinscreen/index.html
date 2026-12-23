@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7b718" />
+  <meta name="robots" content="noindex" />
+  <title>Tom Cherian, full-stack and mobile engineer</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/base.css" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="pins" aria-hidden="true"></canvas>
+  <header class="bar">
+    <a href="#hero">Tom Cherian</a>
+    <nav aria-label="Sections"><a href="#tally">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main>
+    <section id="hero" data-panel="#f7b718">
+      <div class="in">
+        <h1 class="sr">Tom Cherian</h1>
+        <p class="lead">Full-stack and mobile engineer. I make things you can push.</p>
+        <p class="note"><span class="mouse">Move over the pins. Press and hold to push harder.</span><span class="finger">Drag a finger across the pins.</span></p>
+      </div>
+    </section>
+    <section id="about" data-panel="#f5b3c8">
+      <div class="in">
+        <h2>That’s me, in <span id="pin-count">17,000</span> pins</h2>
+        <p class="lead">I'm 23, based in India, and I build web and mobile apps from database to store listing. In my free time I look for security holes, and have reported two valid ones in real products.</p>
+      </div>
+    </section>
+    <section id="tally" data-panel="#ff8a3d">
+      <div class="in">
+        <h2>Tally</h2>
+        <p class="lead">A budget that keeps itself. Tally reads your bank's text messages on the phone and logs every payment. It’s live on Google Play, and I built all of it.</p>
+        <p class="actions"><a class="btn" data-link="play">Get Tally</a><button type="button" class="btn line" data-case="tally">How it works</button></p>
+      </div>
+    </section>
+    <section id="decloud" data-panel="#1f49ff" class="light">
+      <div class="in">
+        <h2>DeCloud</h2>
+        <p class="lead">Cloud storage without the company in the middle. Files are encrypted, split and spread across people's spare disks, and they earn tokens for it. Best final-year project, 2026.</p>
+        <p class="actions"><button type="button" class="btn" data-case="decloud">How it works</button></p>
+      </div>
+    </section>
+    <section id="localcctv" data-panel="#0a7355" class="light">
+      <div class="in">
+        <h2>Local<br />CCTV</h2>
+        <p class="lead">Old phones become security cameras. They find each other on your Wi-Fi and stream live in under a second, with no account and no server. It is watching you.</p>
+        <p class="actions"><button type="button" class="btn" data-case="localcctv">How it works</button></p>
+      </div>
+    </section>
+    <section id="scribe" data-panel="#b9a6ff">
+      <div class="in">
+        <h2>Scribe</h2>
+        <p class="lead">Talk, and it writes. The speech model runs on the phone itself, so recordings never leave it and it works with no signal.</p>
+        <p class="actions"><button type="button" class="btn" data-case="scribe">How it works</button></p>
+      </div>
+    </section>
+    <section id="socials" data-panel="#ff7aa8">
+      <div class="in">
+        <h2>Socials</h2>
+        <p class="lead">Give it an idea or a photo. It drafts the caption, then publishes on schedule across every channel you use.</p>
+        <p class="actions"><a class="btn" href="https://socials.yoco.co.in" target="_blank" rel="noopener noreferrer">Open Socials</a><button type="button" class="btn line" data-case="socials">How it works</button></p>
+      </div>
+    </section>
+    <section id="skills" data-panel="#cfdadf">
+      <div class="in">
+        <h2 class="mid">What I work with</h2>
+        <dl data-skills></dl>
+      </div>
+    </section>
+    <section id="awards" data-panel="#ffc61a">
+      <div class="in">
+        <h2 class="mid">Prizes, so far</h2>
+        <ol data-awards></ol>
+      </div>
+    </section>
+    <section id="contact" data-panel="#ff5a1f">
+      <div class="in">
+        <h2>Let’s make something</h2>
+        <a class="mail" data-link="email" data-fill>Email me</a>
+        <p class="links"><a data-link="github">GitHub</a><a data-link="linkedin">LinkedIn</a><a data-link="upwork">Upwork</a></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

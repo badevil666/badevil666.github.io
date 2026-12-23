@@ -2,10 +2,11 @@ import { useState, useEffect } from 'react';
 import Splash from './components/Splash';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Skills from './components/Skills';
+import Capabilities from './components/Capabilities';
+import Engineering from './components/Engineering';
 import Projects from './components/Projects';
+import Skills from './components/Skills';
 import Achievements from './components/Achievements';
-import Security from './components/Security';
 import Footer from './components/Footer';
 import Blueprint from './components/Blueprint';
 import Ambient from './components/Ambient';
@@ -24,20 +25,17 @@ function App() {
     <div className="bg-obsidian text-ink font-space min-h-screen">
       <Splash />
 
-      {/* Side navbar — always visible */}
       <Navbar />
 
       <Ambient />
 
-      {/* lg:pl-24 reserves a left gutter for the vertical desktop navbar so
-          content never sits behind it. Below the lg: breakpoint (1024px)
-          the navbar becomes a bottom bar and content uses full width. */}
-      <div className="relative z-10 lg:pl-24">
+      <div className="relative z-10">
         <Hero />
-        <Skills />
+        <Capabilities />
+        <Engineering />
         <Projects onSelect={setSelected} />
+        <Skills />
         <Achievements />
-        <Security />
         <Footer />
       </div>
 

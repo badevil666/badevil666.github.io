@@ -1,0 +1,103 @@
+:root { --ink: #2b160c; --cream: #fff3e2; --x: clamp(20px, 5vw, 88px); --face: 'Unbounded', sans-serif; }
+body { font: 500 18px/1.5 'Figtree', sans-serif; color: var(--cream); background: #e2597a; }
+#house { position: fixed; inset: 0; width: 100%; height: 100lvh; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+
+.bar { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; padding: 20px var(--x); font-weight: 800; transition: color .4s; }
+.bar a { color: inherit; text-decoration: none; padding: 8px 0; }
+.bar a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.bar nav { display: flex; gap: 26px; }
+
+main section { height: 230vh; }
+main section:last-child { height: 100vh; }
+.in { position: fixed; inset: 0; z-index: 1; padding: 0 var(--x); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px; pointer-events: none; }
+main section:not(#hero) .in { visibility: hidden; }
+.in a, .in button { pointer-events: auto; }
+.dark, .ink .bar { color: var(--ink); }
+
+/* Copy sits on the room's own wall indoors. Outside, and on phones, it gets a plaster slab with an arched shoulder. */
+.slab { display: grid; gap: 24px; justify-items: start; }
+#hero .slab, #about .slab, #skills .slab, #awards .slab, #contact .slab { background: var(--cream); color: var(--ink); padding: clamp(26px, 3vw, 48px); border-radius: 0 90px 0 0; }
+#hero .slab { padding: 22px 60px 22px 28px; border-radius: 0 48px 0 0; }
+
+
+#hero .in { justify-content: flex-end; align-items: flex-end; padding-bottom: 88px; }
+#hero .lead { max-width: 15em; font-size: clamp(21px, 2vw, 30px); line-height: 1.25; font-weight: 600; }
+h2 { font: 800 clamp(38px, 5vw, 86px)/1.02 var(--face); letter-spacing: -.045em; max-width: 7.2em; }
+.mid { font-size: clamp(30px, 3.3vw, 56px); max-width: 9em; }
+.lead { font-size: clamp(18px, 1.5vw, 23px); line-height: 1.42; max-width: 22em; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { border: 0; cursor: pointer; background: var(--cream); color: var(--ink); font-weight: 800; font-size: 17px; line-height: 1.2; padding: 17px 24px 16px; border-radius: 28px 28px 0 0; text-decoration: none; transition: border-radius .25s; }
+.btn:hover { border-radius: 28px; }
+.dark .btn { background: var(--ink); color: var(--cream); }
+.btn.line, .dark .btn.line { background: none; color: inherit; box-shadow: inset 0 0 0 2.5px currentColor; }
+
+main dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; max-width: 42vw; font-weight: 600; }
+main dt { font-weight: 800; }
+main ol { display: grid; gap: 16px; max-width: 36vw; font-weight: 600; }
+main li { display: grid; grid-template-columns: 3.8em 1fr; }
+main li time { font-weight: 800; }
+main li h3 { font-size: 20px; line-height: 1.25; font-weight: 800; }
+main li p { grid-column: 2; }
+
+.mail { color: inherit; font-weight: 800; font-size: clamp(23px, 3vw, 48px); letter-spacing: -.02em; text-underline-offset: .18em; text-decoration-thickness: 3px; }
+.links { display: flex; gap: 26px; }
+.links a { color: inherit; font-weight: 800; text-underline-offset: 5px; padding: 8px 0; }
+
+dialog.case { --bg: var(--cream); --fg: var(--ink); --r: 28px; }
+
+
+/* Phones, upright or sideways: solid header, copy on a compact slab within thumb reach, bigger touch targets. */
+@media (max-aspect-ratio: 1/1), (max-height: 500px) {
+  :root { --low: max(12px, env(safe-area-inset-bottom)); --l: max(12px, env(safe-area-inset-left)); --rt: max(12px, env(safe-area-inset-right)); }
+  body:has(.switcher) { --low: 64px; }
+  a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  main section { height: 165svh; }
+  main section:last-child { height: 100svh; }
+  .bar, .ink .bar { background: var(--cream); color: var(--ink); padding: env(safe-area-inset-top) calc(var(--rt) + 6px) 0 calc(var(--l) + 6px); font-size: clamp(15px, 4.6vw, 18px); }
+  .bar a { padding: 0 2px; line-height: 48px; }
+  .bar nav { gap: clamp(9px, 3.2vw, 18px); }
+  .in { justify-content: flex-end; padding: 0 var(--rt) var(--low) var(--l); }
+  .in .slab.slab { width: 100%; gap: 12px; background: var(--cream); color: var(--ink); padding: 20px 20px 22px; border-radius: 0 52px 0 0; }
+  h2 { font-size: clamp(30px, 9vw, 60px); }
+  .mid { font-size: clamp(23px, 6.6vw, 44px); max-width: 11em; }
+  .lead { font-size: clamp(16px, 4.4vw, 22px); line-height: 1.38; max-width: 30em; }
+  .actions { margin-top: 4px; }
+  .slab .btn { background: var(--ink); color: var(--cream); padding: 16px 18px 15px; font-size: 16px; }
+  .slab .btn.line { background: none; color: inherit; }
+  .btn:active { border-radius: 28px; }
+  main dl, main ol { max-width: none; font-size: 15px; line-height: 1.32; gap: 11px 18px; }
+  main li h3 { font-size: 16px; }
+  main li { grid-template-columns: 3.2em 1fr; }
+  .mail { font-size: clamp(20px, 6vw, 34px); line-height: 48px; }
+  .links { gap: 8px; }
+  .links a { padding: 0 10px 0 0; line-height: 48px; }
+}
+
+/* Upright: his line of copy joins the header, leaving the whole screen to him. */
+@media (max-aspect-ratio: 1/1) {
+  #hero .in { justify-content: flex-start; padding: calc(46px + env(safe-area-inset-top)) 0 0; }
+  #hero .slab.slab { padding: 2px 20px 16px; border-radius: 0 0 48px 0; }
+  #hero .lead { max-width: none; font-size: clamp(18px, 5.2vw, 28px); }
+}
+
+/* Sideways: a narrower slab on the left, the room on the right. */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  body:has(.switcher) { --low: 12px; }
+  .switcher { display: none; }
+  .bar a { line-height: 44px; }
+  .bar, .ink .bar { font-size: 16px; }
+  .in .slab.slab { width: min(46vw, 420px); padding: 16px 18px 16px; gap: 8px; border-radius: 0 40px 0 0; }
+  #hero .in { padding-bottom: var(--low); }
+  #hero .slab.slab { width: auto; padding: 12px 34px 12px 18px; }
+  #hero .lead { font-size: 17px; }
+  h2 { font-size: 30px; }
+  .mid { font-size: 22px; max-width: none; }
+  .lead { font-size: 15.5px; line-height: 1.35; }
+  .slab .btn { padding: 14px 16px 13px; }
+  #skills .slab.slab, #awards .slab.slab { width: min(76vw, 640px); }
+  main dl { grid-template-columns: repeat(3, 1fr); font-size: 14px; }
+  main ol { grid-template-columns: 1fr 1fr; font-size: 14px; }
+  main li h3 { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .btn, .bar { transition: none; } }
